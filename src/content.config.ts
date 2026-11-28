@@ -11,6 +11,7 @@ const blogSchema = ({ image }: { image: ImageFunction }) => {
 		draft: z.boolean().default(false),
 		icon: z.string().optional(),
 		banner: image().optional(),
+		ogImage: image().optional(),
 		imageTop: z
 			.object({
 				src: z.string(),
