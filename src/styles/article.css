@@ -11,10 +11,6 @@
     grid-row-gap: var(--gap-3);
   }
 
-  .article-grid :global(code) {
-    background: red;
-  }
-
   .main-article :where(h1, h2, h3, h4, h5, h6):not(.not-prose) {
     font-family: var(--font-family-article-title);
   }
