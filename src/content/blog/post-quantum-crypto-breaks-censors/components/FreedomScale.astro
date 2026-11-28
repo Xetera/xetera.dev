@@ -1,0 +1,171 @@
+---
+import { resolveFlag } from "./flags";
+
+type Country = {
+  name: string;
+  flag: string;
+  score: number | null;
+  side: "above" | "below";
+  highlight?: boolean;
+};
+
+const countries: Country[] = [
+  { name: "Iceland", flag: "flag-iceland", score: 94, side: "above" },
+  { name: "Estonia", flag: "flag-estonia", score: 91, side: "below" },
+  { name: "Canada", flag: "flag-canada", score: 85, side: "above" },
+  { name: "Japan", flag: "flag-japan", score: 78, side: "below" },
+  { name: "Germany", flag: "flag-germany", score: 74, side: "above" },
+  { name: "United States", flag: "flag-united-states", score: 73, side: "below" },
+  { name: "South Korea", flag: "flag-south-korea", score: 65, side: "above" },
+  { name: "India", flag: "flag-india", score: 51, side: "below" },
+  { name: "Indonesia", flag: "flag-indonesia", score: 48, side: "above" },
+  { name: "Kazakhstan", flag: "flag-kazakhstan", score: 37, side: "below" },
+  { name: "Turkey", flag: "flag-turkey", score: 31, side: "above", highlight: true },
+  { name: "Egypt", flag: "flag-egypt", score: 28, side: "below" },
+  { name: "Saudi Arabia", flag: "flag-saudi-arabia", score: 25, side: "above" },
+  { name: "Vietnam", flag: "flag-vietnam", score: 22, side: "below" },
+  { name: "Russia", flag: "flag-russia", score: 17, side: "above" },
+  { name: "Iran", flag: "flag-iran", score: 13, side: "below" },
+  { name: "China", flag: "flag-china", score: 9, side: "above" },
+  { name: "North Korea", flag: "flag-north-korea", score: null, side: "below" },
+];
+
+const markers = countries.map((country) => ({
+  ...country,
+  body: resolveFlag(country.flag),
+  x: country.score === null ? 100 : 100 - country.score,
+}));
+---
+
+<figure class="freedom-scale not-prose w-full my-8 overflow-x-auto color-text-500">
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="flag-squircle" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0 C0.13,0 0,0.13 0,0.5 C0,0.87 0.13,1 0.5,1 C0.87,1 1,0.87 1,0.5 C1,0.13 0.87,0 0.5,0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+  <div class="min-w-[40rem] px-4 sm:px-6">
+    <div class="track relative w-full">
+      <div class="bands absolute inset-x-0 top-1/2 -translate-y-1/2 flex h-5 rounded-full overflow-hidden text-[10px] sm:text-xs font-medium uppercase tracking-wider">
+        <span class="band band-free grid place-items-center whitespace-nowrap leading-none" style="flex-basis: 30%">Free</span>
+        <span class="band band-partly grid place-items-center whitespace-nowrap leading-none" style="flex-basis: 30%">Partly free</span>
+        <span class="band band-not grid place-items-center whitespace-nowrap leading-none" style="flex-basis: 40%">Not free</span>
+      </div>
+      <ol class="contents list-none m-0 p-0">
+        {
+          markers.map((m) => (
+            <li
+              class:list={[
+                "marker absolute flex flex-col items-center gap-0.5",
+                m.side === "above" ? "above" : "below",
+                m.highlight && "highlight",
+                m.score === null && "unrated",
+              ]}
+              style={`--x: ${m.x}%`}
+              title={m.score === null ? `${m.name} (not rated)` : `${m.name}: ${m.score}/100`}
+            >
+              <span class="stem w-px h-2 sm:h-3"></span>
+              <span class="flag-frame squircle block p-px">
+                <svg
+                  class="flag squircle block w-6 h-6 sm:w-8 sm:h-8"
+                  viewBox="5 5 26 26"
+                  aria-hidden="true"
+                  set:html={m.body}
+                />
+              </span>
+              <span class="score text-[10px] sm:text-xs tabular-nums leading-none">
+                {m.score ?? "n/a"}
+              </span>
+              {m.highlight && (
+                <span class="name text-xs sm:text-sm font-medium leading-none whitespace-nowrap">
+                  {m.name}
+                </span>
+              )}
+              <span class="sr-only">
+                {m.name}, {m.score === null ? "not rated" : `${m.score} out of 100`}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .track {
+    height: 10.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .track {
+      height: 12.5rem;
+    }
+  }
+
+  .band {
+    color: var(--text-900);
+  }
+
+  .band-free {
+    background: oklch(0.78 0.16 150 / 0.55);
+  }
+
+  .band-partly {
+    background: oklch(0.85 0.15 85 / 0.6);
+  }
+
+  .band-not {
+    background: oklch(0.65 0.19 25 / 0.55);
+  }
+
+  .marker {
+    left: var(--x);
+    transform: translateX(-50%);
+  }
+
+  .marker.above {
+    bottom: calc(50% + 0.625rem);
+    flex-direction: column-reverse;
+  }
+
+  .marker.below {
+    top: calc(50% + 0.625rem);
+  }
+
+  .stem {
+    background: var(--body-300);
+  }
+
+  .squircle {
+    clip-path: url(#flag-squircle);
+  }
+
+  .flag-frame {
+    background: var(--body-400);
+  }
+
+  .unrated .flag {
+    opacity: 0.6;
+    filter: grayscale(0.6);
+  }
+
+  .unrated .score {
+    font-style: italic;
+  }
+
+  .highlight .flag-frame {
+    padding: 2px;
+    background: var(--brand-900);
+  }
+
+  .highlight .score,
+  .highlight .name {
+    color: var(--brand-900);
+  }
+
+  .highlight .stem {
+    background: var(--brand-900);
+  }
+</style>

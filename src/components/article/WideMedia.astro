@@ -5,15 +5,15 @@ interface Props {
 }
 ---
 
-<article
+<figure
   class:list={[
-    "wide-media col-span-full w-full mx-auto rounded overflow-hidden",
+    "wide-media col-span-full w-full mx-auto my-0 rounded overflow-hidden",
     Astro.props.extraWide ? "max-w-7xl" : "max-w-5xl",
     Astro.props.contain ? "object-fit-contain" : "object-fit-cover",
   ]}
 >
   <slot />
-</article>
+</figure>
 
 <style>
   .wide-media:not(.object-fit-contain) :global(> :is(iframe, video)) {

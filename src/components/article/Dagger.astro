@@ -1,0 +1,76 @@
+---
+interface Props {
+  mark?: string;
+}
+
+const { mark = "†" } = Astro.props;
+const id = `dagger-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<span class="dagger">
+  <label for={id} class="dagger-mark color-brand-900 font-sans select-none" aria-label="Toggle side note">{mark}</label>
+  <input type="checkbox" id={id} class="dagger-toggle" />
+  <span class="dagger-note font-sans text-sm color-text-300" role="note">
+    <span class="dagger-note-mark color-brand-900">{mark}</span>
+    <slot />
+  </span>
+</span>
+
+<style>
+  .dagger {
+    display: inline;
+  }
+
+  .dagger-mark {
+    cursor: pointer;
+    font-size: 0.75em;
+    vertical-align: super;
+    line-height: 0;
+    padding-inline: 0.15em;
+  }
+
+  .dagger-toggle {
+    display: none;
+  }
+
+  .dagger-note {
+    display: none;
+    line-height: 1.6;
+    margin-block: 0.75rem;
+  }
+
+  .dagger-note :global(p) {
+    margin: 0;
+    display: inline;
+  }
+
+  .dagger-note :global(code) {
+    font-size: 0.9em;
+  }
+
+  .dagger-note-mark {
+    margin-right: 0.25em;
+  }
+
+  .dagger-toggle:checked ~ .dagger-note {
+    display: block;
+  }
+
+  @media screen and (min-width: 1400px) {
+    .dagger-mark {
+      cursor: default;
+    }
+
+    .dagger-note,
+    .dagger-toggle:checked ~ .dagger-note {
+      --dagger-width: min(18rem, calc((100vw - 50rem) / 2 - 3rem));
+      display: block;
+      float: right;
+      width: var(--dagger-width);
+      height: 0;
+      overflow: visible;
+      margin-block: 0;
+      margin-right: calc(-1 * (var(--dagger-width) + 2rem));
+    }
+  }
+</style>

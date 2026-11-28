@@ -68,3 +68,14 @@
     display: none;
   }
 }
+
+.main-article.article-grid :where(h5, h6):not(.not-prose) {
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.25em;
+  margin-bottom: 0;
+}
+
+.main-article.article-grid :where(h5, h6) + * {
+  margin-top: 0;
+}

@@ -9,7 +9,7 @@ const { title, color } = Astro.props;
 ---
 
 <aside
-  class="bg-body-800 p-6 not-prose rounded-lg flex gap-4 overflow-hidden relative"
+  class="bg-body-800 p-6 rounded-lg flex gap-4 overflow-hidden relative"
   style={color ? `--callout-color: ${color}` : undefined}
 >
   {color && (
@@ -18,13 +18,19 @@ const { title, color } = Astro.props;
       style="background-color: var(--callout-color)"
     ></span>
   )}
-  <p>💡</p>
+  <span>💡</span>
   <div class="flex flex-col color-text-500 text-lg">
     {title && (
-      <h2 class="font-sans font-medium text-xl color-text-800 mb-1">{title}</h2>
+      <h2 class="not-prose font-sans font-medium text-xl color-text-800 mb-1">{title}</h2>
     )}
-    <div>
+    <div class="callout-body">
       <slot />
     </div>
   </div>
 </aside>
+
+<style>
+  .callout-body :global(p) {
+    margin: 0;
+  }
+</style>

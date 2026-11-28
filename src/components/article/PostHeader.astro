@@ -33,32 +33,29 @@ const { readingTime, title, subtitle, date, banner, id, icon } = Astro.props;
   class="m-0 mb-4 article-title color-text-700 text-2xl sm:text-3xl md:text-5xl font-900 z-1 leading-relaxed font-article-title"
   transition:name={`title-${id}`}
 >
-  {
-    icon && (
-      <ArticleIcon
-        name={icon}
-        id={id}
-        variant="bare"
-        class="inline-block w-[0.9em] h-[0.9em] mr-[0.25em] align-[-0.1em]"
-      />
-    )
-  }{title}
+  {icon && (
+    <ArticleIcon
+      name={icon}
+      id={id}
+      variant="bare"
+      class="inline-block w-[0.9em] h-[0.9em] mr-[0.25em] align-[-0.1em]"
+    />
+  )}
+  {title}
 </h1>
 
-{
-  banner && (
-    <Image
-      alt="Banner image"
-      sizes="(min-width: 500px) 800px, 400px"
-      width={1600}
-      height={(1600 * 9) / 16}
-      src={banner}
-      loading="eager"
-      class="article-banner my-10 aspect-ratio-[16/9] shadow-lg w-full rounded-lg outline outline-1 outline-body-800 object-cover"
-      transition:name={`splash-${id}`}
-    />
-  )
-}
+{banner && (
+  <Image
+    alt="Banner image"
+    sizes="(min-width: 500px) 800px, 400px"
+    width={1600}
+    height={(1600 * 9) / 16}
+    src={banner}
+    loading="eager"
+    class="article-banner my-10 aspect-ratio-[16/9] shadow-lg w-full rounded-lg outline outline-1 outline-body-800 object-cover"
+    transition:name={`splash-${id}`}
+  />
+)}
 
 <h2
   class="mt-0 color-text-300 text-xl lg:text-2xl z-1 mb-6 font-article"
@@ -67,13 +64,12 @@ const { readingTime, title, subtitle, date, banner, id, icon } = Astro.props;
   {subtitle}
 </h2>
 
-<div
-  class="flex color-text-200 items-baseline justify-end flex-wrap text-xs md:text-sm lg:text-base font-sans"
->
+<div class="flex color-text-200 items-baseline justify-end flex-wrap text-xs md:text-sm lg:text-base font-sans">
   <span class="font-400 flex gap-2" transition:name={`date-${id}`}>
-    Published <time datetime={date.toISOString()} class="color-text-800"
-      >{format(date, "PP")}</time
-    >
+    Published{" "}
+    <time datetime={date.toISOString()} class="color-text-800">
+      {format(date, "PP")}
+    </time>
   </span>
 </div>
 

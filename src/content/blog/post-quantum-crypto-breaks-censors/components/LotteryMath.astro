@@ -1,0 +1,92 @@
+---
+---
+
+<div class="lm-root not-prose my-6 py-5 px-4 rounded-lg border border-body-700/60 bg-body-800/30">
+  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-4 sm:gap-x-6 font-mono tabular-nums">
+    <div class="flex flex-col items-center gap-2">
+      <div class="lm-frac">
+        <span class="lm-num">1</span>
+        <span class="lm-den">15</span>
+      </div>
+      <span class="lm-cap">key_share first</span>
+    </div>
+
+    <span class="lm-op" aria-hidden="true">
+      ×
+    </span>
+
+    <div class="flex flex-col items-center gap-2">
+      <div class="lm-frac">
+        <span class="lm-num">11</span>
+        <span class="lm-den">14</span>
+      </div>
+      <span class="lm-cap">buggy extension next</span>
+    </div>
+
+    <span class="lm-op" aria-hidden="true">
+      =
+    </span>
+
+    <div class="flex flex-col items-center gap-2">
+      <div class="lm-frac">
+        <span class="lm-num">11</span>
+        <span class="lm-den">210</span>
+      </div>
+      <span class="lm-cap">exact odds</span>
+    </div>
+
+    <span class="lm-op" aria-hidden="true">
+      ≈
+    </span>
+
+    <div class="flex flex-col items-center gap-2">
+      <span class="lm-result">5.24%</span>
+      <span class="lm-cap">bypass rate</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lm-root {
+    font-family: var(--font-family-sans);
+  }
+  .lm-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--text-900);
+    min-width: 2.25rem;
+  }
+  .lm-num {
+    padding: 0 0.35rem 0.15rem;
+    border-bottom: 1.5px solid var(--text-400);
+    width: 100%;
+    text-align: center;
+  }
+  .lm-den {
+    padding: 0.15rem 0.35rem 0;
+    width: 100%;
+    text-align: center;
+  }
+  .lm-op {
+    font-size: 1.25rem;
+    color: var(--text-400);
+    transform: translateY(-0.75rem);
+  }
+  .lm-result {
+    font-size: 1.6rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--brand-900);
+    padding: 0.65rem 0;
+  }
+  .lm-cap {
+    font-family: var(--font-family-sans);
+    font-size: 0.72rem;
+    color: var(--text-400);
+    white-space: nowrap;
+  }
+</style>

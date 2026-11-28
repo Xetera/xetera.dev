@@ -7,6 +7,7 @@ import Navbar from "🧱/Navbar.astro";
 import NextArticleLinks from "🧱/NextArticleLinks.astro";
 import TwitterCTA from "🧱/TwitterCTA.astro";
 import PostHeader from "🧱/article/PostHeader.astro";
+import DraftNotice from "🧱/article/DraftNotice.astro";
 import { routes } from "src/routing";
 
 export const getStaticPaths = async () => {
@@ -94,6 +95,7 @@ const minutesRead = remarkPluginFrontmatter.minutesRead;
     <main
       class="main-article article-grid px-6 lg:px-0 larger-line-height text-xl leading-10 my-2xl color-text-700 leading-looser w-full"
     >
+      {frontmatter.draft && <DraftNotice />}
       <Content />
     </main>
     <div class="w-full h-full relative">
