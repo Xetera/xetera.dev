@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
-type PartId = "header" | "grease" | "mlkem_hdr" | "mlkem" | "hybrid_x25519" | "x25519";
+type PartId =
+  "header" | "grease" | "mlkem_hdr" | "mlkem" | "hybrid_x25519" | "x25519";
 
 interface Part {
   id: PartId;
@@ -120,7 +121,9 @@ export function KeyShareBreakdown() {
         {/* Classic bar */}
         <div className="flex flex-col gap-1">
           <div className="flex items-baseline justify-between text-xs color-text-400 tabular-nums">
-            <span className="font-medium color-text-700">Classic key_share (X25519)</span>
+            <span className="font-medium color-text-700">
+              Classic key_share (X25519)
+            </span>
             <span>{CLASSIC_TOTAL} B</span>
           </div>
           <div className="flex h-7 w-full items-stretch rounded overflow-hidden bg-body-800/40">
@@ -148,8 +151,13 @@ export function KeyShareBreakdown() {
         {/* Post-quantum bar */}
         <div className="flex flex-col gap-1">
           <div className="flex items-baseline justify-between text-xs color-text-400 tabular-nums">
-            <span className="font-medium color-text-700">Post-quantum key_share (X25519MLKEM768)</span>
-            <span>{PQ_TOTAL.toLocaleString("en-US")} B · {(PQ_TOTAL / CLASSIC_TOTAL).toFixed(0)}× larger</span>
+            <span className="font-medium color-text-700">
+              Post-quantum key_share (X25519MLKEM768)
+            </span>
+            <span>
+              {PQ_TOTAL.toLocaleString("en-US")} B ·{" "}
+              {(PQ_TOTAL / CLASSIC_TOTAL).toFixed(0)}× larger
+            </span>
           </div>
           <div className="flex h-9 w-full items-stretch rounded overflow-hidden">
             {PARTS.map((part) => {
@@ -172,7 +180,9 @@ export function KeyShareBreakdown() {
                   onClick={() => toggle(part.id)}
                 >
                   {pct > 25 && (
-                    <span className="px-2 truncate tabular-nums">{part.short}</span>
+                    <span className="px-2 truncate tabular-nums">
+                      {part.short}
+                    </span>
                   )}
                 </button>
               );
@@ -201,7 +211,9 @@ export function KeyShareBreakdown() {
                   data-part={part.id}
                   data-highlighted={active === part.id ? "" : undefined}
                 />
-                <span className="truncate color-text-800 font-medium">{part.label}</span>
+                <span className="truncate color-text-800 font-medium">
+                  {part.label}
+                </span>
               </span>
               <span className="shrink-0 font-mono tabular-nums color-text-500">
                 {part.bytes.toLocaleString("en-US")} B
