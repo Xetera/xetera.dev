@@ -2,7 +2,6 @@
 title: Post-quantum cryptography is breaking government censors
 icon: unlocked
 date: "2026-11-28"
-draft: true
 ogImage: ./assets/og.png
 description: "Huge ML-KEM public keys in TLS handshakes are accidentally exploiting dormant bugs in Turkish middleboxes"
 tags:
@@ -37,7 +36,8 @@ Internet freedom around the world looks something like this:
 <WideMedia contain>
   <FreedomScale />
   <Caption>
-    [Freedom on the Net 2025](https://freedomhouse.org/report/freedom-net/2025/uncertain-future-global-internet)
+    [Freedom on the Net
+    2025](https://freedomhouse.org/report/freedom-net/2025/uncertain-future-global-internet)
     scores out of 100 by Freedom House.
   </Caption>
 </WideMedia>
@@ -105,7 +105,7 @@ Observant readers will have noticed there's a maximum size to what the IP packet
   <ClientHelloExplorer client:visible />
 </WideMedia>
 
-That's a more than 3x increase in size just to offer the server the possibility of a different algorithm! By the way, notice how the post-quantum key exchange bundles in two X25519 public keys, both for the hybrid exchange, and the old school key exchange. It would almost annoy me if that redundancy made any difference on size at all.
+That's a more than 3x increase in size just to offer the server the possibility of a different algorithm! By the way, notice how the post-quantum key exchange bundles in two X25519 public keys, both for the hybrid exchange, and the old school key exchange. It would almost annoy me if that redundancy made any difference in size at all.
 
 <WideMedia>
   <KeyShareBreakdown client:visible />
@@ -251,7 +251,7 @@ because an invalid GREASE extension like `0x1a2a` also triggers their GREASE spe
 
 import grease from "./assets/i_cant_believe_its_not_grease.png";
 
-<img src={grease.src} width={600} />
+<img alt="I can't believe it's not real GREASE" src={grease.src} width={600} />
 
 Now all of this would be understandable for `SNI`, since that's the main thing they're looking for, and it really is "special." But why would a censorship middlebox have a different code branch for `supported_groups`?
 
@@ -353,6 +353,6 @@ Earlier, I mentioned that other ISPs don't have this problem. I tested the same 
 
 Both ISPs have no idea a ClientHello packet can be split into multiple records in a single TCP segment. But if you do use a different ISP like Vodafone, you've likely never run into this bug, because not all of them have problems reassembling larger TCP packets the way Superonline does.
 
-Every time the web evolves to become more secure or private, it pokes holes in brittle middleboxes and makes authoritarians play another round at wack-a-mole using hard-earned taxpayer money. What's the point of even having internet access if we end up turning into China and Iran to block everything?
+Every time the web evolves to become more secure or private, it pokes holes in brittle middleboxes and makes authoritarians play another round of wack-a-mole using hard-earned taxpayer money. What's the point of even having internet access if we end up turning into China and Iran to block everything?
 
 Once I have a little bit more time, I want to use my findings - along with this research paper [Finding Deep Packet Inspection Devices by Their Ambiguities](https://arxiv.org/html/2509.09081v1) - to build a tool that can turn these behaviors into a fingerprint we can use to match software deployed in different countries across every possible dimension.
