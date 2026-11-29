@@ -113,7 +113,7 @@ That's a more than 3x increase in size just to offer the server the possibility 
 
 I'm going to be honest, I don't have a good understanding of why this key is so big. I know that an X25519 public key represents a point on an elliptic curve, and that lattice cryptography isn't as compact with a neat input like that. But a 35x+ increase in key size is far beyond anything I would've expected.
 
-Most importantly, this packet no longer fits our MTU, and has to be split in some way. For the purposes of ClientHello, this is done the exact same way any generic large payload is split, by sending the rest in a different TCP segment.
+Either way, this packet no longer fits our MTU, and has to be split in some way. For the purposes of ClientHello, this is done the exact same way any generic large payload is split, by sending the rest in a different TCP segment.
 
 <PacketLayers mlkem={true} client:visible />
 
@@ -276,7 +276,7 @@ To check if those extensions are being treated differently, I took a capture of 
 
 The request went through the censor and got a TLS alert response! Which means the censor <T>does</T> read the body of that extension, and through some more experimentation, I found out that it fails open for _any_ case where the extension length isn't validated to be exactly `list_len + 2`, unlike every other extension where the body is completely skipped.
 
-The same body-validation behavior exists for `ALPN` as well. We also see a repetition of the earlier extension length parser bug there, but now with the `list_length` fields. Splitting the packet in the middle of the length of the protocol list also fails open, similar to how splitting the extension length breaks the parser. They must be calling the same length parsing function here. These are such mind-blowing revelations to me, I'm like Levent Alpöge if he dropped out of uni and was unemployed.
+The same body-validation behavior exists for `ALPN` as well. We also see a repetition of the earlier extension length parser bug there, but now with the `list_length` fields, as well as splitting cleanly after one protocol. They must be calling the same length parsing function here. These are such mind-blowing revelations to me, I'm like Levent Alpöge if he dropped out of uni and was unemployed.
 
 <WideMedia>
   <SegmentBoundaryGroup
@@ -318,14 +318,14 @@ sends fake `ECH` extensions even when the server can't support it.
 
 This is what makes me sure this whole thing is not about fingerprinting.
 These guys have been monitoring workarounds for a long time, and still treat
-the exact 2 draft extensions that saw real-world deployment (`0xffce`,
-`0xfe0a`) before ECH was called ECH differently from everything else.
+the earlier draft codepoints that saw real-world deployment (`0xffce` from ESNI and
+`0xfe0a` from early ECH) differently from everything else.
 
 It's also possible Superonline doesn't care about or see any of this information at all, and it's just that the generic extraction function that runs for every customer touches those fields before being discarded. We simply have no way to know, it's not like we're recompiling the GTA VI binary here.
 
 ## Winning the lottery
 
-Putting it all together, my connection to Cloudflare for Discord has a maximum TCP segment size of 1,388 bytes. The ClientHello header plus the leading GREASE extension BoringSSL always prepends take up 118 bytes, and `key_share` alone is 1,267 bytes, coming in at 1,385 bytes total. Since even an empty extension is 4 bytes, if _any_ other extension gets shuffled in front of `key_share`, the 1,388-byte cut lands inside `key_share`'s body and the censor blocks it.
+Putting it all together, my connection to Cloudflare for Discord has a maximum TCP segment size of 1,388 bytes because CF asks for a max size of 1400 bytes - 12 bytes of TCP options. The ClientHello header plus the leading GREASE extension BoringSSL always prepends take up 118 bytes, and `key_share` alone is 1,267 bytes, coming in at 1,385 bytes total. Since even an empty extension is 4 bytes, if _any_ other extension gets shuffled in front of `key_share`, the 1,388-byte cut lands inside `key_share`'s body and the censor blocks it.
 
 The only way through is if BoringSSL shuffles `key_share` into the very first slot, leaving exactly 3 bytes before the TCP segment splits and landing the cut at `+3` into whatever extension comes next. That triggers the length bug for 11 of the remaining 14 extensions (everything except `SNI`, `supported_groups`, and `ECH`):
 
@@ -353,6 +353,6 @@ Earlier, I mentioned that other ISPs don't have this problem. I tested the same 
 
 Both ISPs have no idea a ClientHello packet can be split into multiple records in a single TCP segment. But if you do use a different ISP like Vodafone, you've likely never run into this bug, because not all of them have problems reassembling larger TCP packets the way Superonline does.
 
-Every time the web evolves to become more secure or private, it pokes holes in brittle middleboxes and makes authoritarians play another round of wack-a-mole using hard-earned taxpayer money. What's the point of even having internet access if we end up turning into China and Iran to block everything?
+Every time the web evolves to become more secure or private, it pokes holes in brittle middleboxes and makes authoritarians play another round of whac-a-mole using hard-earned taxpayer money. What's the point of even having internet access if we end up turning into China and Iran to block everything?
 
-Once I have a little bit more time, I want to use my findings - along with this research paper [Finding Deep Packet Inspection Devices by Their Ambiguities](https://arxiv.org/html/2509.09081v1) - to build a tool that can turn these behaviors into a fingerprint we can use to match software deployed in different countries across every possible dimension.
+Once I have a little bit more time, I want to use my findings - along with this research paper [Fingerprinting Deep Packet Inspection Devices by Their Ambiguities](https://arxiv.org/html/2509.09081v1) - to build a tool that can turn these behaviors into a fingerprint we can use to match software deployed in different countries across every possible dimension.

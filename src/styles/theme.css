@@ -158,6 +158,12 @@
     outline: 1px solid var(--body-800);
   }
 
+  @media screen and (max-width: 500px) {
+    .astro-code {
+      font-size: 0.95rem;
+    }
+  }
+
   pre > code {
     display: flex !important;
     flex-direction: column;

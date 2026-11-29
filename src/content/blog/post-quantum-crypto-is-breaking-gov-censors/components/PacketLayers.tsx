@@ -43,7 +43,7 @@ interface Props {
 
 function fieldsFor(mlkem: boolean, split: Split): Field[] {
   const keyshare: Field = mlkem
-    ? { kind: "keyshare", len: 1226, label: "ML-KEM key share", short: "key" }
+    ? { kind: "keyshare", len: 1267, label: "ML-KEM key share", short: "key" }
     : { kind: "keyshare", len: 42, label: "X25519 key share", short: "key" };
   const before = split === "extension" ? MSS - 5 - keyshare.len : 280;
   const after = 525 - before;
